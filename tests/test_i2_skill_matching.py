@@ -1,9 +1,5 @@
 """I2 (integration): Model 2 + ESCO index + thresholds  [FR-13, FR-15, AIR-2]
 
-Real encoder, real ESCO index (skills_clean.csv), real thresholds.json: no mocks.
-Uses the held-out altLabel method from Task 2: the query label is REMOVED from the
-index first, so the skill has to be found by meaning, not by looking the label up.
-
 Checks:
   1. a held-out alt label finds its skill in the top 5, ranked by score (FR-15)
   2. every accepted match carries an ESCO id and a score in 0-1 (AIR-2)
@@ -17,9 +13,9 @@ from src.data_contract import SEED
 from src.model_skills import ENCODER_NAME, alt_labels, build_index, load_esco, rank
 from src.thresholds import load_thresholds, passes
 
-N_CASES = 25       # fixed sample of skills (seed 42)
-MIN_TOP5 = 0.85    # Task 2 measured about 0.93; AIR-2's minimum is still TBD, so this is
-                   # a regression guard below the measured value, not an SRS target
+N_CASES = 25       
+MIN_TOP5 = 0.85    
+                  
 ESCO_SKILL_PREFIX = "http://data.europa.eu/esco/skill/"
 
 
